@@ -1,0 +1,18 @@
+mkdir saves_backup
+cp -a saves saves_backup
+cd saves
+git fetch
+# Counts commits present in origin/HEAD but not in HEAD
+behind_count=$(git rev-list --count HEAD..@{upstream})
+cd ..
+if [ "$behind_count" -gt 0 ]; then
+    echo "Repository is behind by $behind_count commits. You might have played elsewhere."
+else
+    echo "Repository is up-to-date. Starting ksp"
+#   ./KSP.x86_64
+	cd saves
+	git add Sandbox1/*
+	git commit -m "new playstate" 
+	git push
+	echo "KSP_saves on git has been updated" 
+fi
